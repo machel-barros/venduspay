@@ -303,7 +303,7 @@ export const PublicCheckoutPage: React.FC<{ slug: string }> = ({ slug }) => {
             </span>
           </div>
           <p>
-            Valor: <strong>{Number(receipt.amount ?? 0).toFixed(2)} {receipt.currency || "MZN"}</strong> — {receipt.method}
+            Valor: <strong>{Number(receipt.amount ?? 0).toFixed(2)} {receipt.currency || "MZN"}</strong> ï¿½ {receipt.method}
           </p>
           <p className="text-xs text-amber-200/90">
             {receipt.instructions || "Aprova o pedido USSD no telemovel e introduz o PIN."}
