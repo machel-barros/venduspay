@@ -1,9 +1,5 @@
-﻿import fs from "fs";
-import path from "path";
-import { fileURLToPath } from "url";
-
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
+﻿const fs = require("fs");
+const path = require("path");
 
 const SQL_FILES = [
   "database.sql",
@@ -14,7 +10,9 @@ const SQL_FILES = [
   path.join("migrations", "002_multi_vendor_payouts.sql"),
 ];
 
-export async function ensureDatabaseSchema(pool) {
+async function ensureDatabaseSchema(pool) {
+  if (!pool || typeof pool.query !== "function") return;
+
   for (const relPath of SQL_FILES) {
     const fullPath = path.join(__dirname, relPath);
     if (!fs.existsSync(fullPath)) continue;
@@ -29,3 +27,5 @@ export async function ensureDatabaseSchema(pool) {
     }
   }
 }
+
+module.exports = { ensureDatabaseSchema };

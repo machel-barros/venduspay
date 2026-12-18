@@ -1,4 +1,4 @@
-require("dotenv").config();
+﻿require("dotenv").config();
 const express = require("express");
 const cors = require("cors");
 const jwt = require("jsonwebtoken");
@@ -12,12 +12,14 @@ const adminRoutes = require("./routes/admin");
 
 const app = express();
 const pool = db.pool || db;
+const { ensureDatabaseSchema } = require("./initDb");
+ensureDatabaseSchema(pool).catch((err) => console.error("[initDb] Falha crítica:", err));
 const PORT = Number(process.env.PORT || 3000);
 
 app.use(cors({ origin: true, credentials: true }));
 app.use(express.json());
 
-// Auth opcional para rotas de checkout-links que mantêm compatibilidade com testes sem token
+// Auth opcional para rotas de checkout-links que mantÃªm compatibilidade com testes sem token
 function optionalAuth(req, _res, next) {
   const authHeader = req.headers.authorization || "";
   const token = authHeader.startsWith("Bearer ") ? authHeader.slice(7).trim() : null;
@@ -26,7 +28,7 @@ function optionalAuth(req, _res, next) {
     const payload = jwt.verify(token, JWT_SECRET);
     req.user = { id: payload.sub, email: payload.email, role: payload.role };
   } catch {
-    // ignora token inválido em rotas opcionais
+    // ignora token invÃ¡lido em rotas opcionais
   }
   return next();
 }
