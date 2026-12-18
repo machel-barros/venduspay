@@ -1,4 +1,4 @@
-Ôªøimport { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Ticket, Plus, Trash2, Copy, CheckCircle2, AlertCircle } from "lucide-react";
 
 type Method = "mpesa" | "emola" | "mkesh" | "imali";
@@ -96,7 +96,7 @@ const [slugInput, setSlugInput] = useState("");
     try {
       const res = await fetch(`${API_BASE}/api/checkout-links/${encodeURIComponent(clean)}`);
       const data = await res.json();
-      if (!res.ok) throw new Error(data.error || "Link n√£o encontrado.");
+      if (!res.ok) throw new Error(data.error || "Link n„o encontrado.");
       setLinkData((() => { const __d = (data); const __l = __d?.link ?? __d; return __l ? { ...__l, tiers: Array.isArray(__l.tiers) ? __l.tiers : [] } : null; })());
       const initQty: Record<number, number> = {};
       (data.tiers || []).forEach((t: TicketTier) => {
@@ -104,7 +104,7 @@ const [slugInput, setSlugInput] = useState("");
       });
       setQuantities(initQty);
     } catch (err: any) {
-      setLinkData((() => { const __d = (null); const __l = __d?.link ?? __d; return __l ? { ...__l, tiers: Array.isArray(__l.tiers) ? __l.tiers : [] } : null; })());
+      setLinkData(null);
       setPayMsg({ type: "err", text: err?.message || "Erro ao carregar link." });
     } finally {
       setLoadingLink(false);
@@ -207,7 +207,7 @@ const [slugInput, setSlugInput] = useState("");
       if (!res.ok) throw new Error(data.error || "Falha ao iniciar pagamento.");
       setPayMsg({
         type: "ok",
-        text: `Pedido #${data.orderId} enviado (${Number(data.totalAmount).toFixed(2)} ${linkData.currency}). Confirma o PIN no telem√≥vel.`,
+        text: `Pedido #${data.orderId} enviado (${Number(data.totalAmount).toFixed(2)} ${linkData.currency}). Confirma o PIN no telemÛvel.`,
       });
     } catch (err: any) {
       setPayMsg({ type: "err", text: err?.message || "Erro no pagamento." });
@@ -227,7 +227,7 @@ const [slugInput, setSlugInput] = useState("");
       const data = await res.json();
       setLinksList(Array.isArray(data) ? data : data.links || []);
     } catch {
-      // mant√©m a lista atual em caso de falha transit√≥ria
+      // mantÈm a lista atual em caso de falha transitÛria
     }
   };
 
@@ -259,7 +259,7 @@ const [slugInput, setSlugInput] = useState("");
       <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
         <div className="mb-5 flex items-center gap-2">
           <Ticket className="text-blue-600" size={20} />
-          <h3 className="text-lg font-bold text-slate-900">Criar link com v√°rios tickets</h3>
+          <h3 className="text-lg font-bold text-slate-900">Criar link com v·rios tickets</h3>
         </div>
 
         <form onSubmit={handleCreateLink} className="space-y-4">
@@ -268,7 +268,7 @@ const [slugInput, setSlugInput] = useState("");
               required
               value={title}
               onChange={(e) => setTitle(e.target.value)}
-              placeholder="T√≠tulo (ex.: Show Beira 2027)"
+              placeholder="TÌtulo (ex.: Show Beira 2027)"
               className="rounded-xl border border-slate-300 px-4 py-2.5 text-sm"
             />
             <input
@@ -282,7 +282,7 @@ const [slugInput, setSlugInput] = useState("");
           <input
             value={description}
             onChange={(e) => setDescription(e.target.value)}
-            placeholder="Descri√ß√£o curta (opcional)"
+            placeholder="DescriÁ„o curta (opcional)"
             className="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm"
           />
 
@@ -317,7 +317,7 @@ const [slugInput, setSlugInput] = useState("");
                   step="0.01"
                   value={tier.price}
                   onChange={(e) => updateDraft(tier.id, "price", e.target.value)}
-                  placeholder="Pre√ßo MZN"
+                  placeholder="PreÁo MZN"
                   className="rounded-lg border px-3 py-2 text-sm"
                 />
                 <input
@@ -334,7 +334,7 @@ const [slugInput, setSlugInput] = useState("");
                   min="1"
                   value={tier.max_per_order}
                   onChange={(e) => updateDraft(tier.id, "max_per_order", e.target.value)}
-                  placeholder="M√°x/pedido"
+                  placeholder="M·x/pedido"
                   className="rounded-lg border px-3 py-2 text-sm"
                 />
                 <button
@@ -435,7 +435,7 @@ const [slugInput, setSlugInput] = useState("");
                     <div>
                       <div className="font-semibold text-slate-900">{tier.name}</div>
                       <div className="text-sm text-slate-500">
-                        {Number(tier.price).toFixed(2)} {linkData.currency} ‚Ä¢ {remaining} dispon√≠veis
+                        {Number(tier.price).toFixed(2)} {linkData.currency} ï {remaining} disponÌveis
                       </div>
                     </div>
                     <div className="flex items-center gap-2">
@@ -478,14 +478,14 @@ const [slugInput, setSlugInput] = useState("");
                 required
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
-                placeholder="N√∫mero m√≥vel (ex.: 841234567)"
+                placeholder="N˙mero mÛvel (ex.: 841234567)"
                 className="rounded-xl border border-slate-300 px-4 py-2.5 text-sm"
               />
             </div>
 
             <div className="flex flex-wrap items-center justify-between gap-4 border-t pt-4">
               <span className="text-sm text-slate-600">
-                {totalQty} ticket(s) ‚Ä¢ Total:{" "}
+                {totalQty} ticket(s) ï Total:{" "}
                 <strong className="text-lg text-slate-900">
                   {subtotal.toFixed(2)} {linkData.currency}
                 </strong>

@@ -1,4 +1,4 @@
-﻿import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 
 interface Tier {
   id: number;
@@ -45,7 +45,7 @@ export const PublicCheckoutPage: React.FC<{ slug: string }> = ({ slug }) => {
   const [customAmount, setCustomAmount] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [receipt, setReceipt] = useState<any>(null);
-  const [pin, setPin] = useState("");
+  const [pin] = useState("");
   const [resultMsg, setResultMsg] = useState<string | null>(null);
 
   useEffect(() => {
@@ -61,7 +61,7 @@ export const PublicCheckoutPage: React.FC<{ slug: string }> = ({ slug }) => {
       })
       .then((body) => {
         if (!active) return;
-        const linkObj = body?.link ?? body;
+        const linkObj = (body as CheckoutData & { link?: CheckoutData })?.link ?? body;
         setData({ ...linkObj, allowCustomAmount: Boolean(linkObj?.allowCustomAmount ?? linkObj?.allow_custom_amount), tiers: Array.isArray(linkObj?.tiers) ? linkObj.tiers : [] });
         const methods = body.paymentMethods?.length
           ? body.paymentMethods
@@ -303,7 +303,7 @@ export const PublicCheckoutPage: React.FC<{ slug: string }> = ({ slug }) => {
             </span>
           </div>
           <p>
-            Valor: <strong>{Number(receipt.amount ?? 0).toFixed(2)} {receipt.currency || "MZN"}</strong> — {receipt.method}
+            Valor: <strong>{Number(receipt.amount ?? 0).toFixed(2)} {receipt.currency || "MZN"}</strong> � {receipt.method}
           </p>
           <p className="text-xs text-amber-200/90">
             {receipt.instructions || "Aprova o pedido USSD no telemovel e introduz o PIN."}
