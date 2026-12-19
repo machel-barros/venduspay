@@ -401,31 +401,8 @@ app.get("/.well-known/appspecific/com.chrome.devtools.json", (_req, res) => {
   res.status(204).end();
 });
 
-app.get("/api/_debug-db", async (_req, res) => {
-  const raw = process.env.DATABASE_URL || "";
-  let host = null;
-  try {
-    if (raw) host = new URL(raw).hostname;
-  } catch {
-    host = "INVALID_URL";
-  }
-
-  try {
-    const r = await pool.query("SELECT 1 AS ok");
-    return res.json({ ok: true, hasDatabaseUrl: Boolean(raw), host, db: r.rows[0] });
-  } catch (err) {
-    return res.status(500).json({
-      ok: false,
-      hasDatabaseUrl: Boolean(raw),
-      host,
-      code: err.code || null,
-      errno: err.errno || null,
-      message: err.message,
-    });
-  }
-});
-
 app.listen(PORT, "0.0.0.0", () => {
   console.log(`Servidor ativo em http://0.0.0.0:${PORT}`);
 });
+
 
