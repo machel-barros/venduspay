@@ -4,6 +4,7 @@
   slug VARCHAR(120) UNIQUE NOT NULL,
   title VARCHAR(200) NOT NULL,
   description TEXT,
+  amount NUMERIC(12, 2),
   currency VARCHAR(10) NOT NULL DEFAULT 'MZN',
   is_active BOOLEAN NOT NULL DEFAULT TRUE,
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
@@ -11,6 +12,9 @@
 
 ALTER TABLE checkout_links
   ADD COLUMN IF NOT EXISTS owner_user_id BIGINT REFERENCES users(id) ON DELETE SET NULL;
+
+ALTER TABLE checkout_links
+  ADD COLUMN IF NOT EXISTS amount NUMERIC(12, 2);
 
 CREATE INDEX IF NOT EXISTS idx_checkout_links_owner_user_id
   ON checkout_links (owner_user_id);
